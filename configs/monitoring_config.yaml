@@ -1,0 +1,32 @@
+# Configuração de monitoramento e drift detection
+
+drift:
+  psi_warning: 0.1
+  psi_critical: 0.2
+  check_interval_minutes: 60
+  reference_window: 1000
+  min_samples: 100
+
+quality_gate:
+  min_improvement_mae: 0.005
+  ks_test_alpha: 0.05
+  sigma_tolerance: 0.5
+
+prometheus:
+  port: 9090
+  metrics_path: /metrics
+  scrape_interval: 15s
+
+alerting:
+  slack_webhook: ""       # Configurar via .env
+  email_to: ""
+  rules:
+    - name: "high_prediction_error"
+      condition: "sigma_error > 0.5"
+      severity: "critical"
+    - name: "data_drift_detected"
+      condition: "psi > 0.2"
+      severity: "warning"
+    - name: "model_latency_high"
+      condition: "p99_latency_ms > 500"
+      severity: "warning"

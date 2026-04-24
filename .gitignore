@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Data (use DVC)
+data/raw/
+data/processed/
+*.csv
+*.parquet
+
+# Models
+*.pt
+*.pth
+*.onnx
+mlruns/
+mlartifacts/
+
+# Logs
+*.log
+app.log
+
+# Docker
+.docker/
+
+# Coverage
+htmlcov/
+.coverage
+coverage.xml
+
+# Test results
+test-results.xml
+.pytest_cache/
+
+# DVC
+/data/raw
+/data/processed
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

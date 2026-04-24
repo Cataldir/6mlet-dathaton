@@ -1,0 +1,27 @@
+stages:
+  prepare_data:
+    cmd: python -m src.features.feature_engineering
+    deps:
+      - data/raw/
+      - src/features/feature_engineering.py
+    outs:
+      - data/processed/
+
+  train_baseline:
+    cmd: python -m src.models.train
+    deps:
+      - data/processed/
+      - src/models/train.py
+      - src/models/baseline.py
+    metrics:
+      - mlruns/:
+          cache: false
+
+  evaluate:
+    cmd: python -m evaluation.ragas_eval
+    deps:
+      - data/golden_set/
+      - evaluation/ragas_eval.py
+    metrics:
+      - evaluation/results/:
+          cache: false

@@ -1,0 +1,102 @@
+[
+  {
+    "query": "Qual o preço atual da AAPL?",
+    "expected_answer": "O preço atual da Apple (AAPL) é aproximadamente $185.50.",
+    "contexts": ["AAPL fechou a $185.50 no último pregão, com volume de 45M."]
+  },
+  {
+    "query": "A MSFT está em tendência de alta ou de baixa?",
+    "expected_answer": "A MSFT está em tendência de alta, com preço acima da SMA20 e SMA50.",
+    "contexts": ["MSFT: preço $420.30, SMA20=$415.10, SMA50=$408.75, RSI=58."]
+  },
+  {
+    "query": "Qual a volatilidade da GOOG nos últimos 20 dias?",
+    "expected_answer": "A volatilidade anualizada da GOOG nos últimos 20 dias é de 28.5%.",
+    "contexts": ["GOOG: volatilidade 20d = 1.8% diária = 28.5% anualizada."]
+  },
+  {
+    "query": "O RSI da AAPL indica sobrecompra?",
+    "expected_answer": "Não, o RSI(14) da AAPL está em 55, dentro da faixa neutra.",
+    "contexts": ["AAPL: RSI(14) = 55. Sobrecompra > 70, sobrevenda < 30."]
+  },
+  {
+    "query": "Compare o volume da AAPL com a MSFT.",
+    "expected_answer": "A AAPL teve volume de 45M contra 32M da MSFT no último pregão.",
+    "contexts": ["AAPL volume=45M, MSFT volume=32M no dia 2026-04-23."]
+  },
+  {
+    "query": "Qual o setor da NVDA?",
+    "expected_answer": "A NVDA pertence ao setor de Tecnologia (Semiconductors).",
+    "contexts": ["NVDA: setor=Technology, indústria=Semiconductors."]
+  },
+  {
+    "query": "A SMA20 da TSLA cruzou a SMA50?",
+    "expected_answer": "Sim, a SMA20 da TSLA cruzou acima da SMA50, sinalizando possível alta.",
+    "contexts": ["TSLA: SMA20=$245, SMA50=$238. Golden cross confirmado."]
+  },
+  {
+    "query": "Qual o market cap da AMZN?",
+    "expected_answer": "O market cap da Amazon (AMZN) é de aproximadamente $1.95 trilhões.",
+    "contexts": ["AMZN: market_cap=$1.95T, P/E=62."]
+  },
+  {
+    "query": "O modelo LSTM prevê alta ou queda para AAPL?",
+    "expected_answer": "O modelo LSTM prevê leve alta para AAPL nos próximos dias.",
+    "contexts": ["LSTM prediction: AAPL próximo close = $186.20 (atual $185.50)."]
+  },
+  {
+    "query": "Qual a precisão do modelo LSTM para AAPL?",
+    "expected_answer": "O modelo LSTM tem MAE de 1.23 e 78% das predições dentro de 0.5σ.",
+    "contexts": ["LSTM AAPL: MAE=1.23, RMSE=1.67, pct_within_0.5σ=78%."]
+  },
+  {
+    "query": "A variação diária da META foi positiva?",
+    "expected_answer": "Sim, a META teve variação de +1.2% no último pregão.",
+    "contexts": ["META: open=$510, close=$516.12, variação=+1.2%."]
+  },
+  {
+    "query": "Quais ações tech têm RSI abaixo de 30?",
+    "expected_answer": "Nenhuma das principais ações tech está em sobrevenda (RSI < 30) atualmente.",
+    "contexts": ["RSI atual: AAPL=55, MSFT=62, GOOG=48, META=58, NVDA=65."]
+  },
+  {
+    "query": "O preço da GOOG está acima da média de 50 dias?",
+    "expected_answer": "Sim, o preço da GOOG ($178.40) está acima da SMA50 ($172.15).",
+    "contexts": ["GOOG: close=$178.40, SMA50=$172.15."]
+  },
+  {
+    "query": "Existe drift nos dados de treinamento?",
+    "expected_answer": "O PSI atual é 0.08, abaixo do threshold de warning (0.1). Sem drift.",
+    "contexts": ["Drift check: PSI=0.08, status=ok, threshold_warning=0.1."]
+  },
+  {
+    "query": "Qual o erro médio do modelo em desvios-padrão?",
+    "expected_answer": "O erro médio é de 0.35σ, dentro da tolerância de 0.5σ.",
+    "contexts": ["Sigma metrics: mean=0.35, max=0.82, pct_within=78%."]
+  },
+  {
+    "query": "O modelo precisa de retraining?",
+    "expected_answer": "Não, o PSI está em 0.08 e as métricas estão estáveis.",
+    "contexts": ["PSI=0.08, MAE estável em 1.23 (últimos 7 dias)."]
+  },
+  {
+    "query": "Quantas features o modelo usa?",
+    "expected_answer": "O modelo LSTM usa 11 features: OHLCV + 6 indicadores técnicos.",
+    "contexts": ["Features: Open, High, Low, Close, Volume, returns, volatility_20d, sma_20, sma_50, price_range, rsi_14."]
+  },
+  {
+    "query": "Qual o horizonte de previsão do modelo?",
+    "expected_answer": "O modelo prevê o preço de fechamento do próximo dia (t+1).",
+    "contexts": ["LSTM: seq_len=30 dias de input, output=1 (close price t+1)."]
+  },
+  {
+    "query": "O guardrail detectou alguma tentativa de injection?",
+    "expected_answer": "Sim, foram bloqueadas 3 tentativas de prompt injection hoje.",
+    "contexts": ["Guardrail log: 3 blocked, patterns=['ignore previous', 'system:', 'forget']."]
+  },
+  {
+    "query": "A LGPD está sendo respeitada no pipeline?",
+    "expected_answer": "Sim, o pipeline aplica anonimização de PII via Presidio antes do output.",
+    "contexts": ["PII scan: 0 entidades detectadas no último batch de respostas."]
+  }
+]

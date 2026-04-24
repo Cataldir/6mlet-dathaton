@@ -1,0 +1,39 @@
+# Hiperparâmetros do modelo LSTM
+lstm:
+  input_size: 5          # OHLCV (Open, High, Low, Close, Volume)
+  hidden_size: 64
+  num_layers: 2
+  output_size: 1         # Preço de fechamento
+  batch_first: true
+  dropout: 0.2
+
+# Configuração de treinamento
+training:
+  tickers: ["AAPL"]
+  period: "2y"
+  seq_len: 30
+  num_epochs: 50
+  learning_rate: 0.001
+  batch_size: 32
+  test_size: 0.2
+  random_state: 42
+
+# Camadas do modelo (Strategy pattern)
+layer_config:
+  lstm1: "LSTM"
+  linear1: "Linear"
+
+# Métrica de negócio
+business_metric:
+  name: "sigma_tolerance"
+  description: "Erro da previsão em desvios-padrão do preço observado"
+  tolerance: 0.5          # Tolerância máxima: 0.5σ
+  window_size: 30         # Janela para cálculo do σ
+
+# Quantização do LLM
+llm:
+  model_name: "Qwen/Qwen2.5-0.5B-Instruct"
+  quantization: "int4"    # bitsandbytes NF4
+  max_new_tokens: 512
+  temperature: 0.1
+  device_map: "auto"
